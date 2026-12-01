@@ -196,7 +196,64 @@ namespace ListaEnlazada.Logica
             }
             return sb.ToString();
         }
+        // 7. EsPar(int numero)
+        public bool EsPar(int numero)
+        {
+            return numero % 2 == 0;
+        }
+        // 8. EsPrimo(int numero)
+        public bool EsPrimo(int numero)
+        {
+            if (numero <= 1) return false;
+            if (numero == 2) return false;
+            if (numero % 2 == 0) return false;
 
+            int limite = (int)Math.Sqrt(numero);
+            for(int i = 3; i <= limite; i += 2)
+            {
+                if (numero % i == 0)
+                    return false;
+            }
+            return true;
+        }
+        // 9. ObtenerPares() devuelve una nueva MiListaEnlazada con los pares
+        public MiListaEnlazada ObtenerPares(out string tiempoEjecucion)
+        {
+            Stopwatch sw = Stopwatch.StartNew();
+            MiListaEnlazada listaPares = new MiListaEnlazada();
+            Nodo actual = _inicio;
+            
+            while (actual != null)
+            {
+                if (EsPar(actual.Dato))
+                {
+                    listaPares.Agregar(actual.Dato);
+                }
+                actual = actual.Siguiente;
+            }
+            sw.Stop();
+            tiempoEjecucion = FormatearTiempo(sw);
+            return listaPares;
+        }
+        //10. ObtenerPrimos() devuelve una nueva MiListaEnlazada con los primos
+        public MiListaEnlazada ObtenerPrimos(out string tiempoEjecucion)
+        {
+            Stopwatch sw = Stopwatch.StartNew();
+            MiListaEnlazada listaPrimos = new MiListaEnlazada();
+            Nodo actual = _inicio;
+
+            while (actual != null)
+            {
+                if (EsPrimo(actual.Dato))
+                {
+                    listaPrimos.Agregar(actual.Dato);
+                }
+                actual = actual.Siguiente;
+            }
+            sw.Stop();
+            tiempoEjecucion = FormatearTiempo(sw);
+            return listaPrimos;
+        }
     }
 
 }
