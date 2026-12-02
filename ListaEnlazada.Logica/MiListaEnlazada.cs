@@ -254,6 +254,92 @@ namespace ListaEnlazada.Logica
             tiempoEjecucion = FormatearTiempo(sw);
             return listaPrimos;
         }
+
+        // 11. BusquedadSecuencial(int valor)
+        public string BusquedaSecuencial(int valor)
+        {
+            Stopwatch sw = Stopwatch.StartNew();
+            Nodo actual = _inicio;
+            int posicion = 0;
+
+            while (actual != null)
+            {
+                if (actual.Dato == valor)
+                {
+                    sw.Stop();
+                    return $"Valor {valor} encontrado en la posición: {posicion}\n{FormatearTiempo(sw)}";
+                }
+                actual = actual.Siguiente;
+                posicion++;
+            }
+            sw.Stop();
+            return $"Mensaje: El valor {valor} no se encuentra en la lista.\n{FormatearTiempo(sw)}";
+        }
+        //12. BusquedaSecuencialMejorada(int valor)
+        public string BusquedaSecuencialMejorada(int valor)
+        {
+            Stopwatch sw = Stopwatch.StartNew();
+            Nodo actual = _inicio;
+            int posicion = 0;
+            long comparaciones = 0;
+
+            while(actual != null)
+            {
+                comparaciones++;
+                if(actual.Dato == valor)
+                {
+                    sw.Stop();
+                    return $"Valor {valor} encontrado en la posición: {posicion}\n" + $"Comparaciones realizadas: {comparaciones:N0}\n" + $"{FormatearTiempo(sw)}";
+                }
+            }
+            sw.Stop();
+            return $"Mensaje: El valor {valor} no fue encontrado.\n" + $"Comparaciones realizadas: {comparaciones:N0}\n" + $"{FormatearTiempo(sw)}";
+        }
+        // 13. BuscarTodos(int valor)
+        public string BuscarTodos(int valor)
+        {
+            Stopwatch sw = Stopwatch.StartNew();
+            MiListaEnlazada posicionesEncontradas = new MiListaEnlazada();
+            Nodo actual = _inicio;
+            int posicion = 0;
+
+            while(actual != null)
+            {
+                if(actual.Dato == valor)
+                {
+                    posicionesEncontradas.Agregar(posicion);
+
+                }
+                actual = actual.Siguiente;
+                posicion++;
+            }
+            sw.Stop();
+
+            if (posicionesEncontradas.EstaVacia)
+            {
+                return $"El valor {valor} no aparece en la lista.\n{FormatearTiempo(sw)}";
+
+            }
+            // Para formatear posiciones separadas por coma sin usar arreglos
+            StringBuilder sbPos = new StringBuilder();
+            Nodo nodosPos = posicionesEncontradas._inicio;
+            int mostrados = 0;
+
+            while(nodosPos != null)
+            {
+                sbPos.Append(nodosPos.Dato);
+                if (nodosPos.Siguiente != null) sbPos.Append(" , ");
+                nodosPos = nodosPos.Siguiente;
+                mostrados++;
+                if(mostrados == 200 && posicionesEncontradas.Cantidad > 200)
+                {
+                    sbPos.Append($"... (+{posicionesEncontradas.Cantidad - 200:N0} más)");
+                    break;
+                }
+            }
+            return $"Total de apariciones: {posicionesEncontradas.Cantidad:N0}\n" + $"Posiciones: {sbPos}\n" + $"{FormatearTiempo(sw)}";
+        }
+
     }
 
 }
