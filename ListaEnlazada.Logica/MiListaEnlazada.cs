@@ -339,8 +339,111 @@ namespace ListaEnlazada.Logica
             }
             return $"Total de apariciones: {posicionesEncontradas.Cantidad:N0}\n" + $"Posiciones: {sbPos}\n" + $"{FormatearTiempo(sw)}";
         }
+        //14. Ordenamiento burbuja()
+        public string OrdenamientoBurbuja()
+        {
+            Stopwatch sw = Stopwatch.StartNew();
+            if (_cantidad > 1)
+            {
+                bool huboIntercambio;
+                Nodo limite = null;
+                do
+                {
+                    huboIntercambio = false;
+                    Nodo actual = _inicio;
 
+                    while(actual!.Siguiente != limite)
+                    {
+                        if(actual.Dato > actual.Siguiente!.Dato)
+                        {
+                            int temp = actual.Dato;
+                            actual.Dato = actual.Siguiente.Dato;
+                            actual.Siguiente.Dato = temp;
+                            huboIntercambio = true;
+                        }
+                        actual = actual.Siguiente;
+                    }
+                    limite = actual.Siguiente;
+                } while (huboIntercambio);
+            }
+            sw.Stop();
+            return $"Ordenamiento Burbuja finalizado ({_cantidad:N0} elementos).\n{FormatearTiempo(sw)}";
+        }
+        //15. Ordenamiento Selección()
+        public string OrdenamientoSeleccion()
+        {
+            Stopwatch sw = Stopwatch.StartNew();
+
+            Nodo actual = _inicio;
+
+            while(actual != null)
+            {
+                Nodo minimo = actual;
+                Nodo explorador = actual.Siguiente;
+
+                while(explorador != null)
+                {
+                    if(explorador.Dato < minimo.Dato)
+                    {
+                        minimo = explorador;
+                    }
+                    explorador = explorador.Siguiente;
+                }
+                if (minimo != actual)
+                {
+                    int temp = actual.Dato;
+                    actual.Dato = minimo.Dato;
+                    minimo.Dato = temp;
+                }
+                actual = actual.Siguiente;
+            }
+            sw.Stop();
+            return $"Ordenamiento Selección finalizado ({_cantidad:N0} elementos).\n{FormatearTiempo(sw)}";
+        }
+        //16. Ordenamiento Inserccion() (Manipulación directa de enlaces)
+        public string OrdenamientoInsercion()
+        {
+            Stopwatch sw = Stopwatch.StartNew();
+            
+            if(_cantidad > 1)
+            {
+                Nodo listaOrdenada = null;
+                Nodo actual = _inicio;
+
+                while(actual != null)
+                {
+                    Nodo siguiente = actual.Siguiente;
+
+                    if(listaOrdenada == null || listaOrdenada.Dato >= actual.Dato)
+                    {
+                        actual.Siguiente = listaOrdenada;
+                        listaOrdenada = actual;
+                    }
+                    else
+                    {
+                        Nodo temp = listaOrdenada;
+                        while(temp.Siguiente != null && temp.Siguiente.Dato < actual.Dato)
+                        {
+                            temp = temp.Siguiente;
+                        }
+                        actual = siguiente;
+                       
+                    }
+                    _inicio = listaOrdenada;
+
+                    //Actualizar puntero_fin
+                    Nodo rastreador = _inicio;
+                    while (rastreador != null && rastreador.Siguiente != null)
+                    {
+                        rastreador = rastreador.Siguiente;
+                    }
+                    _fin = rastreador;
+                }
+                
+            }
+            sw.Stop();
+            return $"Ordenamiento Inserción finalizado ({_cantidad:N0} elementos).\n{FormatearTiempo(sw)}";
+        }
     }
-
 }
 
